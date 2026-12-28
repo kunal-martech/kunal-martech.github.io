@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search Console for agencies: product teardown | Kunal Yadav</title>
+<meta name="description" content="A product teardown and feature proposal: an agency overview for Google Search Console. Not a shipped feature.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#000;--ink:#f4f5fa;--mut:#a9adbd;--c:#2ef2ff;--v:#8b5cff;--g:linear-gradient(100deg,var(--c),var(--v));--line:#1d1f2b;--d:'Unbounded',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--pad:clamp(18px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{color:var(--ink);font:400 16px/1.7 var(--b);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--c);color:var(--bg)}
+:focus-visible{outline:2px solid var(--c);outline-offset:4px;border-radius:6px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px var(--pad);border-bottom:1px solid var(--line)}
+nav a{font:500 12px var(--m);text-transform:uppercase;letter-spacing:.08em;padding:6px 0}
+nav a:hover{color:var(--c)}
+.logo{font:800 15px var(--d)}
+.logo i{font-style:normal;color:var(--c)}
+main{max-width:760px;margin:0 auto;padding:56px 20px 90px}
+.mono,dt,th{font:500 12px/1.5 var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+h1,h2{font-family:var(--d);font-weight:600;letter-spacing:-.035em}
+h1{font-size:clamp(28px,6vw,48px);line-height:1.12;margin:14px 0 22px}
+h2{font-size:clamp(21px,3.6vw,30px);line-height:1.2;margin:56px 0 16px}
+h3{font:600 16px var(--b);color:var(--c);margin:22px 0 6px}
+h1 em,h2 em{font-style:normal;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+p,ul,ol{margin-bottom:14px}
+ul,ol{padding-left:20px}
+li{margin-bottom:6px}
+li::marker{color:var(--c)}
+.tldr{font-size:18px;color:#d7dae6}
+.note{border-left:2px solid var(--v);padding:4px 0 4px 14px;color:var(--mut);margin-top:18px}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-block:1px solid var(--line);padding:20px 0;margin-top:26px}
+dd{font-size:14px;margin-top:4px}
+.tw{overflow-x:auto;margin-bottom:14px}
+table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+tr.win td{color:var(--c)}
+.links a{color:var(--c);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:600px){dl{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+header,section{animation:rise .7s ease both}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Top"><a href="../index.html#work">← Back to portfolio</a><span class="logo">K<i>Y.</i></span></nav>
+<main>
+<header>
+<p class="mono">Product case study</p>
+<h1>Search Console for agencies: <em>which client changed?</em></h1>
+<p class="tldr"><strong>TL;DR:</strong> Agencies run many client sites, but Search Console is built around one, so I propose an Agency Overview with a weekly alert digest.</p>
+<dl>
+<div><dt>Role</dt><dd>Author: teardown, prioritisation and spec</dd></div>
+<div><dt>Type</dt><dd>Product teardown + feature proposal</dd></div>
+<div><dt>Tools and methods</dt><dd>Jobs to be done, journey walkthrough, RICE, PRD, A/B test design, Google's public documentation</dd></div>
+</dl>
+<p class="note">This is a proposal, not a shipped feature. I have run no interviews or experiments, so there are no usage results. It is independent work, not affiliated with Google. All estimates are assumptions.</p>
+</header>
+
+<section>
+<h2>The user and their <em>job</em></h2>
+<p>My user is an account manager at a small marketing agency. I assume they look after 10 to 30 client websites.</p>
+<p>The main job: "When it is Monday morning, I want to see which client sites changed meaningfully last week, so that I spend my time on the clients that need it."</p>
+<p>In my walkthrough of the product, they open each property one by one, compare the last 7 days with the previous 7, check indexing and security, and write notes somewhere else. I assume 3 to 5 minutes per property, or 1 to 1.7 hours for 20 sites. I still need to validate that.</p>
+</section>
+
+<section>
+<h2>Friction <em>points</em></h2>
+<p>I listed 8 friction points against Google's documentation. Three drive the proposal.</p>
+<ul>
+<li><strong>No cross-property view.</strong> One account can hold up to 1,000 properties, but I found no overview across them in Google's documentation.</li>
+<li><strong>Alerts do not match agency work.</strong> Users can mute message types or turn emails off. I found no way to say "tell me when this client loses 20% of clicks".</li>
+<li><strong>Capped exports.</strong> The interface exports up to 1,000 rows. Going further needs the API, BigQuery or Looker Studio, which take technical set-up.</li>
+</ul>
+<p>The other five cover limited history, lagging data, access managed per property, outdated sitemap ping habits and different set-up by property type.</p>
+</section>
+
+<section>
+<h2>Options <em>considered</em></h2>
+<p>I scored 7 ideas with RICE: Reach × Impact × Confidence ÷ Effort. Reach is a relative index from 0 to 10, not a head count. Effort is in person-months.</p>
+<div class="tw" role="region" aria-label="RICE scores" tabindex="0">
+<table>
+<thead><tr><th scope="col">Idea</th><th scope="col">Reach</th><th scope="col">Impact</th><th scope="col">Conf.</th><th scope="col">Effort</th><th scope="col">RICE</th></tr></thead>
+<tbody>
+<tr class="win"><td>Agency Overview table</td><td>8</td><td>2</td><td>70%</td><td>4</td><td>2.80</td></tr>
+<tr><td>Threshold alerts in weekly digest</td><td>6</td><td>2</td><td>60%</td><td>3</td><td>2.40</td></tr>
+<tr><td>Property labels or groups</td><td>7</td><td>1</td><td>80%</td><td>2.5</td><td>2.24</td></tr>
+<tr><td>Looker Studio multi-property template</td><td>3</td><td>0.5</td><td>70%</td><td>0.5</td><td>2.10</td></tr>
+<tr><td>Raise the UI export limit</td><td>4</td><td>0.5</td><td>80%</td><td>1.5</td><td>1.07</td></tr>
+<tr><td>Scheduled client-ready email or PDF</td><td>5</td><td>1</td><td>50%</td><td>5</td><td>0.50</td></tr>
+<tr><td>Bulk user and permission management</td><td>3</td><td>1</td><td>50%</td><td>4</td><td>0.38</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>The <em>decision</em></h2>
+<p>I chose the Overview and the alert digest as one first version, with private labels added in a minimal form.</p>
+<p><strong>The bundle is my judgement, not a RICE result.</strong> Together they score 2.62, slightly below the Overview alone at 2.80. I bundled them because they share the same weekly change calculation, and because an Overview by itself is a page people must remember to open. The digest turns a change into a prompt.</p>
+<p>If interviews show that people open the Overview weekly without a prompt, I would ship it first and add alerts later.</p>
+</section>
+
+<section>
+<h2>The proposed <em>feature</em></h2>
+<h3>User story</h3>
+<p>As an account manager, I want a table of all my properties with last week's change in clicks and impressions, so that I can see where to look first.</p>
+<h3>Key screens, in words</h3>
+<ul>
+<li><strong>Overview table:</strong> one row per property, with labels, clicks, impressions, week-on-week change and issue flags. Sortable and filterable by label.</li>
+<li><strong>Alert settings:</strong> pick clicks or impressions, direction, percentage threshold and a minimum volume, so tiny sites do not create noise.</li>
+<li><strong>Weekly digest:</strong> one email listing triggered alerts and new flags, with links into each report and a "Not useful" control.</li>
+</ul>
+<h3>Success metrics</h3>
+<ul>
+<li><strong>North star:</strong> share of flagged changes where the user opens that property's report within 3 days.</li>
+<li><strong>Inputs:</strong> Overview weekly use, alert set-up, digest click-through, time to first view.</li>
+<li><strong>Guardrails:</strong> digest mutes, load time, "Not useful" alerts, negative feedback.</li>
+</ul>
+<p>I planned a staged rollout and then a 4-week A/B test, randomised by user.</p>
+</section>
+
+<section>
+<h2>Risks and what I'd <em>validate first</em></h2>
+<ul>
+<li><strong>Alert fatigue</strong> could cancel the benefit. One digest a week and a minimum volume reduce it.</li>
+<li><strong>Noise</strong> in week-on-week change could look like a problem, so the table shows absolute numbers too.</li>
+<li><strong>The ranking is fragile.</strong> If labels have twice the impact I assumed, they rank first. If Overview effort doubles, it drops to fourth.</li>
+</ul>
+<p>In interviews I would check these first:</p>
+<ol>
+<li>Do agencies review all clients weekly?</li>
+<li>Do they find drops late, or hear about them from clients?</li>
+<li>Are labels a must before anything else?</li>
+<li>Are current workarounds painful enough to leave?</li>
+<li>Is one weekly digest better than separate emails?</li>
+</ol>
+</section>
+
+<section>
+<h2>What I <em>learned</em></h2>
+<ul>
+<li>A score helps me compare ideas, but it does not make the decision. When I overrule it, I should say so.</li>
+<li>Sensitivity checks matter. One changed input can reorder the whole list.</li>
+<li>I have to separate what is documented from what I assume. My next step is discovery, not building.</li>
+</ul>
+</section>
+
+<section class="links">
+<h2>Links</h2>
+<ul>
+<li><a href="https://github.com/kunal-martech/search-console-product-teardown" target="_blank" rel="noopener">Full repository on GitHub ↗</a></li>
+<li><a href="https://github.com/kunal-martech/search-console-product-teardown/blob/HEAD/docs/teardown.md" target="_blank" rel="noopener">Teardown ↗</a></li>
+<li><a href="https://github.com/kunal-martech/search-console-product-teardown/blob/HEAD/docs/proposal.md" target="_blank" rel="noopener">PRD ↗</a></li>
+<li><a href="https://github.com/kunal-martech/search-console-product-teardown/blob/HEAD/docs/prioritisation.md" target="_blank" rel="noopener">Prioritisation ↗</a></li>
+<li><a href="https://github.com/kunal-martech/search-console-product-teardown/blob/HEAD/docs/experiment.md" target="_blank" rel="noopener">Experiment design ↗</a></li>
+<li><a href="https://github.com/kunal-martech/search-console-product-teardown/blob/HEAD/docs/interview-guide.md" target="_blank" rel="noopener">Interview guide ↗</a></li>
+</ul>
+</section>
+</main>
+</body>
+</html>
