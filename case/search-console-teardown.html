@@ -58,7 +58,14 @@ header,section{animation:rise .7s ease both}
 .next a:hover{border-color:var(--c);color:var(--c)}
 .next a.p{background:var(--g);border-color:transparent;color:#000}
 .next a.p:hover{color:#000;filter:brightness(1.15)}
-@media (max-width:600px){.tw table{min-width:0}.tw th:nth-child(n+2):nth-child(-n+5),.tw td:nth-child(n+2):nth-child(-n+5){display:none}}
+@media (max-width:600px){.tw table{min-width:0;font-size:12px}.tw th,.tw td{padding:8px 3px}.tw th{font-size:9px;letter-spacing:0}.tw td:first-child{width:34%}}
+.mock{width:100%;min-width:0;border-collapse:collapse;font-size:13px;line-height:1.5;margin:14px 0 22px;border:1px solid var(--line)}
+.mock caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--mut);padding-top:8px}
+.mock th,.mock td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+.mock th:first-child,.mock td:first-child{padding-left:8px}
+.mock th:nth-child(3),.mock td:nth-child(3),.mock th:nth-child(4),.mock td:nth-child(4){text-align:right}
+.mock .flag{color:var(--c)}
+@media (max-width:600px){.mock{font-size:11.5px}.mock th,.mock td,.mock th:first-child,.mock td:first-child{padding:8px 4px}.mock th{font-size:9px;letter-spacing:0}}
 </style>
 </head>
 <body>
@@ -130,6 +137,16 @@ header,section{animation:rise .7s ease both}
 <li><strong>Alert settings:</strong> pick clicks or impressions, direction, percentage threshold and a minimum volume, so tiny sites do not create noise.</li>
 <li><strong>Weekly digest:</strong> one email listing triggered alerts and new flags, with links into each report and a "Not useful" control.</li>
 </ul>
+<table class="mock">
+<caption>Illustrative mock, synthetic data</caption>
+<thead><tr><th scope="col">Property</th><th scope="col">Label</th><th scope="col">Clicks</th><th scope="col">Week on week</th><th scope="col">Flag</th></tr></thead>
+<tbody>
+<tr><td>Site A</td><td>Retail</td><td>1,240</td><td>-24%</td><td class="flag">Clicks down</td></tr>
+<tr><td>Site B</td><td>Services</td><td>860</td><td>+6%</td><td>None</td></tr>
+<tr><td>Site C</td><td>Retail</td><td>2,310</td><td>-3%</td><td class="flag">Indexing issue</td></tr>
+<tr><td>Site D</td><td>Local</td><td>415</td><td>+18%</td><td>None</td></tr>
+</tbody>
+</table>
 <h3>Success metrics</h3>
 <ul>
 <li><strong>North star:</strong> share of flagged changes where the user opens that property's report within 3 days.</li>
