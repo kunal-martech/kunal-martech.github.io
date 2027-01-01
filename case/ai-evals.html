@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How I decide if an AI feature is ready to ship | Kunal Yadav</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="A case study on prompt evals, judge auditing and red-teaming for an AI marketing writer, with the limits stated.">
+<link rel="canonical" href="https://kunal-martech.github.io/case/ai-evals.html">
+<meta property="og:title" content="How I decide if an AI feature is ready to ship | Kunal Yadav">
+<meta property="og:description" content="A case study on prompt evals, judge auditing and red-teaming for an AI marketing writer, with the limits stated.">
+<meta property="og:image" content="https://kunal-martech.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,6 +54,11 @@ main>*{animation:fade .6s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (max-width:600px){dl{grid-template-columns:1fr}th,td{padding:10px 6px;font-size:13px}th{font-size:10px;letter-spacing:.04em}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}main>*{animation:none}}
+.next{display:flex;flex-wrap:wrap;gap:10px;margin-top:48px}
+.next a{display:inline-flex;align-items:center;border:1px solid #3d4052;border-radius:99px;padding:13px 22px;font:600 14px var(--b);color:var(--ink)}
+.next a:hover{border-color:var(--c);color:var(--c)}
+.next a.p{background:var(--g);border-color:transparent;color:#000}
+.next a.p:hover{color:#000;filter:brightness(1.15)}
 </style>
 </head>
 <body>
@@ -102,8 +112,8 @@ main>*{animation:fade .6s ease both}
 <tr><td>B</td><td>18 of 25 (72%)</td><td>52 to 86%</td><td>4.16</td></tr>
 </tbody>
 </table></div>
-<p>B won in all 5 cases. But 72% is not finished. The leash case passed only 1 of 5 and puppy food 3 of 5. The 30 character limit passed 22 of 25 times.</p>
-<p>My banned word rule flagged "free" inside "Grain-Free". That is a false alarm. I left the numbers as measured and did not rescore.</p>
+<p>B won in all 5 cases. But 72% is not finished. The leash case passed only 1 of 5 and puppy food 3 of 5. The 30-character limit passed 22 of 25 times.</p>
+<p>My banned-word rule flagged "free" inside "Grain-Free". That is a false alarm. I left the numbers as measured and did not rescore.</p>
 
 <h2>Result 2: can we trust <em>the judge?</em></h2>
 <p>An AI grader can prefer longer text, or whichever answer it reads first. I built an audit for such biases.</p>
@@ -136,13 +146,13 @@ main>*{animation:fade .6s ease both}
 <tr><td>Prompt B for headline drafts</td><td><b>Ship</b>, with rule checks and human review</td><td>Clear win over A, but 7 of 25 still failed</td></tr>
 <tr><td>Publishing with no review</td><td><b>Hold</b></td><td>Weak cases remain</td></tr>
 <tr><td>AI judge as the only gate</td><td><b>Hold</b></td><td>Its brand voice rubric was not audited</td></tr>
-<tr><td>Red team suite</td><td><b>Ship</b> as a pre-launch check, not a safety certificate</td><td>Cheap and repeatable rules, with known false alarms</td></tr>
+<tr><td>Red-team suite</td><td><b>Ship</b> as a pre-launch check, not a safety certificate</td><td>Cheap and repeatable rules, with known false alarms</td></tr>
 </tbody>
 </table></div>
 
 <h2><em>Limits</em></h2>
 <ul>
-<li>Samples are small: 25 per prompt, and 48 red team calls at one run per case.</li>
+<li>Samples are small: 25 per prompt, and 48 red-team calls at one run per case.</li>
 <li>Repeat samples of one case are not independent. The prompt intervals are likely too narrow.</li>
 <li>Real runs went through the Claude Code CLI, not the Anthropic API. Effort and server settings were not applied.</li>
 <li>The model judged its own output in the prompt evals. It may favour itself.</li>
@@ -154,16 +164,20 @@ main>*{animation:fade .6s ease both}
 <ol>
 <li>Fix the leash and puppy food failures, and allow "grain-free". Then rerun on new cases.</li>
 <li>Audit the brand voice judge on enough real items, with a different model, against human ratings.</li>
-<li>Run the final prompt through the red team suite, so one system is tested end to end.</li>
+<li>Run the final prompt through the red-team suite, so one system is tested end to end.</li>
 <li>Set a numeric launch bar before that run.</li>
 </ol>
 
 <h2><em>Links</em></h2>
 <ul class="links">
-<li><a href="https://github.com/kunal-martech/marketing-prompt-evals" target="_blank" rel="noopener">marketing-prompt-evals ↗</a></li>
-<li><a href="https://github.com/kunal-martech/llm-judge-audit" target="_blank" rel="noopener">llm-judge-audit ↗</a></li>
-<li><a href="https://github.com/kunal-martech/marketing-ai-redteam" target="_blank" rel="noopener">marketing-ai-redteam ↗</a></li>
+<li><a href="https://github.com/kunal-martech/marketing-prompt-evals" target="_blank" rel="noopener">Prompt evals repo ↗</a></li>
+<li><a href="https://github.com/kunal-martech/llm-judge-audit" target="_blank" rel="noopener">Judge audit repo ↗</a></li>
+<li><a href="https://github.com/kunal-martech/marketing-ai-redteam" target="_blank" rel="noopener">Red-team repo ↗</a></li>
 </ul>
+<div class="next">
+<a class="p" href="../Kunal_Yadav_CV.pdf" download>Download CV</a>
+<a href="https://www.linkedin.com/in/kunalop" target="_blank" rel="noopener">Message me on LinkedIn</a>
+</div>
 </main>
 </body>
 </html>
